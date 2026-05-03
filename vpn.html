@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خرید سرویس</title>
+
+<style>
+body {
+    font-family: Tahoma, sans-serif;
+    direction: rtl;
+    text-align: center;
+    background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+    color: white;
+    margin: 0;
+}
+
+.container {
+    padding: 40px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 15px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.active {
+    border: 2px solid #00ffd5;
+}
+
+.hidden {
+    display: none;
+}
+
+.price-box {
+    margin-top: 25px;
+    font-size: 18px;
+    animation: fadeIn 0.4s ease;
+}
+
+.range-value {
+    margin-top: 10px;
+    color: #00ffd5;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #00ffd5;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #00c2a0;
+}
+
+.option {
+    margin: 10px;
+}
+
+.message {
+    margin-top: 25px;
+    background: rgba(0,0,0,0.4);
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    animation: fadeIn 0.4s ease;
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+a {
+    color: #00ffd5;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>خرید سرویس اینترنت</h2>
+
+    <div id="unlimited" class="card" onclick="selectPlan('unlimited')">
+        🔥 سرویس نامحدود
+    </div>
+
+    <div id="single" class="card" onclick="selectPlan('single')">
+        👤 سرویس تک کاربره (یک ماهه)
+    </div>
+
+    <!-- نامحدود -->
+    <div id="unlimitedBox" class="price-box hidden">
+        <p>انتخاب حجم:</p>
+        <input type="range" min="1" max="10" value="1" oninput="calcUnlimited(this.value)">
+        <div class="range-value" id="gbValue">۱ گیگ</div>
+        <p id="unlimitedPrice">قیمت: ۴۵۰,۰۰۰ تومان</p>
+        <button onclick="buyUnlimited()">خرید</button>
+    </div>
+
+    <!-- تک کاربره -->
+    <div id="singleBox" class="price-box hidden">
+        <p>انتخاب پلن:</p>
+        <button class="option" onclick="setSingle(5)">۵ گیگ</button>
+        <button class="option" onclick="setSingle(10)">۱۰ گیگ</button>
+        <p id="singlePrice"></p>
+        <button id="buySingleBtn" class="hidden" onclick="buySingle()">خرید</button>
+    </div>
+
+    <div id="messageBox" class="message hidden"></div>
+
+    <div class="footer">
+        جهت خرید به آیدی زیر در بله، روبیکا و سروش مراجعه کنید 👇<br><br>
+        آیدی: @YourID <br><br>
+        <a href="https://splus.ir/YourChannel" target="_blank">ورود به کانال سروش</a>
+    </div>
+</div>
+
+<script>
+let selectedSingle = 0;
+let selectedUnlimited = 1;
+
+function selectPlan(plan) {
+    document.getElementById('unlimited').classList.remove('active');
+    document.getElementById('single').classList.remove('active');
+    document.getElementById('unlimitedBox').classList.add('hidden');
+    document.getElementById('singleBox').classList.add('hidden');
+    document.getElementById('messageBox').classList.add('hidden');
+
+    if(plan === 'unlimited') {
+        document.getElementById('unlimited').classList.add('active');
+        document.getElementById('unlimitedBox').classList.remove('hidden');
+    } else {
+        document.getElementById('single').classList.add('active');
+        document.getElementById('singleBox').classList.remove('hidden');
+    }
+}
+
+function calcUnlimited(gb) {
+    selectedUnlimited = gb;
+    let base = 450000;
+    let discount = (gb - 1) * 50000;
+    let price = gb * base - discount;
+
+    document.getElementById('gbValue').innerText = gb + " گیگ";
+    document.getElementById('unlimitedPrice').innerText =
+        "قیمت: " + price.toLocaleString() + " تومان";
+}
+
+function setSingle(gb) {
+    selectedSingle = gb;
+    let price = gb === 5 ? 1700000 : 2700000;
+
+    document.getElementById('singlePrice').innerText =
+        "قیمت: " + price.toLocaleString() + " تومان";
+
+    document.getElementById('buySingleBtn').classList.remove('hidden');
+}
+
+function buyUnlimited() {
+    let base = 450000;
+    let discount = (selectedUnlimited - 1) * 50000;
+    let price = selectedUnlimited * base - discount;
+
+    showMessage(selectedUnlimited + " گیگ (نامحدود)", price);
+}
+
+function buySingle() {
+    let price = selectedSingle === 5 ? 1700000 : 2700000;
+    showMessage(selectedSingle + " گیگ (تک کاربره)", price);
+}
+
+function showMessage(plan, price) {
+    document.getElementById('messageBox').classList.remove('hidden');
+    document.getElementById('messageBox').innerHTML =
+        "✅ پلن انتخابی: " + plan + "<br>" +
+        "💰 مبلغ: " + price.toLocaleString() + " تومان<br><br>" +
+        "جهت خرید مبلغ مورد نظر را به شماره کارت زیر واریز کنید:<br>" +
+        "6219861988270947<br>" +
+        "به نام قشقایی<br><br>" +
+        "سپس رسید را در اپ‌های داخلی ارسال کنید تا سرویس شما فعال شود.";
+}
+</script>
+
+</body>
+</html>
